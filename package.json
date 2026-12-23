@@ -13,28 +13,28 @@
     "db:seed": "bun db/seed.ts"
   },
   "dependencies": {
-    "@intlayer/analytics": "canary",
-    "@intlayer/db": "canary",
-    "@intlayer/i18next": "canary",
+    "@intlayer/analytics": "^10.0.0-canary.0",
+    "@intlayer/db": "^10.0.0-canary.0",
+    "@intlayer/i18next": "^10.0.0-canary.0",
     "i18next": "27.2.16",
-    "intlayer": "canary",
+    "intlayer": "^10.0.0-canary.0",
     "preact": "11.3.0",
-    "preact-intlayer": "canary",
+    "preact-intlayer": "^10.0.0-canary.0",
     "preact-iso": "2.12.2",
     "shiki": "4.8.2",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@intlayer/ai": "canary",
+    "@intlayer/ai": "^10.0.0-canary.0",
     "@preact/preset-vite": "2.10.6",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^26",
-    "intlayer-editor": "canary",
+    "intlayer-editor": "^10.0.0-canary.0",
     "preact-render-to-string": "6.8.4",
     "rollup-plugin-visualizer": "7.3.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.5",
-    "vite-intlayer": "canary"
+    "vite-intlayer": "^10.0.0-canary.0"
   }
 }
