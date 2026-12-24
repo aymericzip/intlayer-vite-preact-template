@@ -1,69 +1,43 @@
-# Intlayer showcase · Vite + Preact
+# Preact (Vite) + Intlayer template
 
-Every Intlayer feature in one Vite + Preact page (one card per feature, 19
-locales), with `preact-intlayer` and `vite-intlayer`. Port of `examples/vite-react-app`.
-Guide:
-[Intlayer with Vite and Preact](https://intlayer.org/doc/environment/vite-and-preact).
+A Preact app ready to translate: 19 languages, one URL per language, and a live demo of each Intlayer feature with its code next to it.
 
-## Stack
+[Live demo](https://vite-preact.intlayer.org) · [Setup guide](https://intlayer.org/doc/environment/vite-and-preact) · [Intlayer on GitHub](https://github.com/aymericzip/intlayer)
 
-- Preact 11.3, `preact-iso` 2.12 (routing and pre-rendering),
-  `@preact/preset-vite` 2.10
-- Vite 8, Tailwind CSS 4, Shiki 4
-- Intlayer: `preact-intlayer`, `vite-intlayer`, `@intlayer/db` and
-  `@intlayer/analytics`
-- Compat adapters card: `@intlayer/i18next`, with `i18next` installed for its
-  types. `@intlayer/react-i18next` reads the `react-intlayer` provider, a
-  context `preact-intlayer` does not fill, so the card calls i18next directly
-
-## Commands
+## Get started
 
 ```sh
-bun run dev           # Vite dev server on http://localhost:5173
-bun run build         # typecheck, client, SSR renderer, then the 19 pre-rendered pages
-bun run preview       # vite preview of dist on http://localhost:4173
-bun run start         # vite preview on 4006 behind `intlayer live` on http://localhost:3006
-bun run start:editor  # dev server with the visual editor (http://localhost:8000)
-bun run db:push       # push the Intlayer Database tables
-bun run db:seed       # create the demo blog posts
+git clone https://github.com/aymericzip/intlayer-vite-preact-template.git my-app
+cd my-app
+npm install
+npm run dev
 ```
 
-## Environment
+Open <http://localhost:5173>.
 
-| Variable                                       | Used for                                                                                                                           |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_SITE_URL`                                | Public origin, read at build time: canonical, `hreflang`, Open Graph, `sitemap.xml`, `robots.txt`. Default `http://localhost:4173` |
-| `INTLAYER_CLIENT_ID`, `INTLAYER_CLIENT_SECRET` | Project access key: visual editor, Live Content, analytics, database. Each card explains what to do without it                     |
-| `OPENAI_API_KEY`                               | `ai` block of `intlayer.config.ts` (AI commands of the CLI)                                                                        |
+## Make it yours
 
-## How it is built
+| To                       | Do this                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Change a text            | Edit [`src/components/showcase.content.ts`](./src/components/showcase.content.ts), or any other `*.content` file |
+| Add or remove a language | Edit `locales` in [`intlayer.config.ts`](./intlayer.config.ts)                                                   |
+| Translate missing texts  | `npx intlayer fill` ([AI provider setup](https://intlayer.org/doc/concept/cli/fill))                             |
+| Edit texts in the page   | `npm run start:editor`, then open <http://localhost:8000>                                                        |
 
-| Concern            | Where                                                                                                                 |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Locale routes      | `src/Router.tsx`: `preact-iso` `useLocation`, page paths from `localeMap` and a localized 404                         |
-| Page               | `src/App.tsx` and one folder per card in `src/features/` (list in `featureCards.ts`)                                  |
-| Localized `<head>` | `src/utils/getShowcaseHead.ts`, written by the pre-render, updated by `DocumentHeadSync` on a switch                  |
-| Pre-rendering      | `src/entry-server.tsx` (`preact-iso/prerender` with `locationStub`) and `scripts/prerender.ts`                        |
-| Sitemap and robots | `src/utils/siteFiles.ts`, written into `dist` by the pre-render                                                       |
-| 404 page           | `src/components/layout/NotFound.tsx`, `noindex`; pre-rendered to `dist/404.html` and `dist/<locale>/404.html` (below) |
-| Locale switch      | `src/components/layout/useLocaleSwitch.ts`: `pushState`, then `route(url, true)` to keep the scroll                   |
-| Compat adapters    | `src/features/compat/`, loaded with `lazy()`; the build detects the installed adapters                                |
+The database, live content and analytics demos need an access key from [Intlayer Studio](https://studio.intlayer.org), set in `INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET`.
 
-404 on a static host: Netlify, Vercel and GitHub Pages serve `dist/404.html`
-with status 404 for any missing URL; Cloudflare Pages serves the nearest one,
-so `/fr/nope` gets `dist/fr/404.html`. Either way the client renders the 404 in
-the locale of the URL (`main.tsx` hydrates only the page pre-rendered for that
-URL, `data-prerendered-path`). `vite preview` has no 404 page: it answers an
-unknown path with `index.html` and status 200, then the client renders the
-localized 404 and its `noindex`. The 404 pages are not in `sitemap.xml`.
+## Why Intlayer
 
-Pitfalls:
+- Each component keeps its texts in a file beside it, and TypeScript flags a missing or misspelled key.
+- The build leaves out the texts your app never reads, so pages stay light.
+- Missing translations are filled by the AI provider you choose, with your own key.
+- Teammates can edit texts directly in the page with the free visual editor.
 
-- Keep one page component across locale switches. Keys based on the locale
-  would reset the demos and their local state.
-- Live fields use `onInput`: Preact's `onChange` fires on blur.
-- `LocationProvider scope` (`src/main.tsx`) leaves `?intlayer_force=` links
-  to the browser, so the page reloads and Intlayer reads the forced flags.
-- Preact patches hydration mismatches silently: compare the HTML with and
-  without JavaScript.
-- Run the pre-render with Node, not Bun (ICU differences break hydration).
+[Read more about Intlayer](https://intlayer.org/doc/why)
+
+## Going further
+
+- [Step-by-step guide](https://intlayer.org/doc/environment/vite-and-preact)
+- [Everything a content file can do](https://intlayer.org/doc/concept/content)
+- [Configuration options](https://intlayer.org/doc/concept/configuration)
+- [Discord](https://discord.gg/7uxamYVeCk) for questions, [GitHub issues](https://github.com/aymericzip/intlayer/issues) for bugs
